@@ -1,65 +1,66 @@
-# ⚽ Predicción de Resultados de la Copa del Mundo FIFA (1930-2022)
+# ⚽ Proyecto Integrador: Predicción de Partidos de la Copa del Mundo (1930-2022)
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-![Scikit-Learn](https://img.shields.io/badge/Library-Scikit--Learn-orange)
-![Status](https://img.shields.io/badge/Status-Terminado-green)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange)
+![Status](https://img.shields.io/badge/Status-Completado-green)
 
-## 📋 Descripción del Proyecto
+## 📖 Descripción
 
-Este es el **Proyecto Integrador** para la materia de _Machine Learning e Inferencia Bayesiana_ del **Centro Universitario de Guadalajara**.
+Este proyecto fue desarrollado para la asignatura de **Machine Learning e Inferencia Bayesiana** del _Centro Universitario de Guadalajara_.
 
-El objetivo principal es analizar datos históricos de los partidos de la Copa del Mundo de la FIFA (1930–2022) para desarrollar modelos de Machine Learning capaces de predecir el resultado de un encuentro (**Victoria Local**, **Empate**, **Victoria Visitante**).
+El objetivo principal es analizar el historial de partidos de la Copa del Mundo de la FIFA (desde 1930 hasta 2022) para entrenar modelos de aprendizaje supervisado capaces de predecir el resultado de un partido: **Victoria Local (1)**, **Empate (0)** o **Victoria Visitante (-1)**.
 
-Se implementó un enfoque riguroso para evitar la fuga de datos (data leakage), utilizando únicamente variables disponibles antes del inicio del partido. Además, se exploraron técnicas de aprendizaje no supervisado para encontrar patrones ocultos en los encuentros.
+Además, se integra un análisis no supervisado (Clustering) para encontrar patrones de comportamiento entre los distintos encuentros a lo largo de la historia.
 
-## 📂 Contenido del Repositorio
-
-- **`PROYECTO_INTEGRADOR_.ipynb`**: Notebook principal con todo el código de limpieza, análisis y modelado.
-- **`matches_1930_2022.csv`**: Dataset utilizado (asegúrate de tener este archivo o el link a Kaggle).
-
-## 🛠️ Tecnologías Utilizadas
-
-- **Lenguaje:** Python
-- **Manipulación de Datos:** Pandas, Numpy
-- **Visualización:** Matplotlib, Seaborn
-- **Machine Learning:** Scikit-learn (Pipeline, Preprocessing, Metrics)
-
-## ⚙️ Metodología
-
-1.  **Limpieza de Datos:** Tratamiento de valores nulos y eliminación de columnas que contenían el marcador final para evitar _leakage_.
-2.  **Ingeniería de Características:** Selección de variables predictoras (`home_team`, `away_team`, `Host`, `Venue`, `Round`, `Year`) y codificación (OneHotEncoder).
-3.  **Modelado Supervisado:** Entrenamiento y comparación de 5 algoritmos de clasificación multiclase.
-4.  **Modelado No Supervisado:** Reducción de dimensionalidad con **PCA** y segmentación de partidos usando **K-Means** y **Clustering Jerárquico**.
-
-## 📊 Comparativa de Modelos (Resultados)
-
-Se evaluaron los modelos utilizando métricas de Accuracy y AUC (Area Under Curve).
-
-| Modelo                  | Accuracy | AUC Macro | Observación                 |
-| :---------------------- | :------: | :-------: | :-------------------------- |
-| **Regresión Logística** | **0.57** | **0.65**  | **Mejor desempeño general** |
-| SVM (Kernel RBF)        |   0.56   |   0.65    | Muy competitivo y estable   |
-| Random Forest           |   0.52   |   0.62    | Tiende al sobreajuste       |
-| KNN                     |   0.48   |   0.60    | Rendimiento intermedio      |
-| Árbol de Decisión       |   0.47   |   0.56    | Rendimiento más bajo        |
-
-> **Conclusión:** Los modelos lineales y de margen (Regresión Logística y SVM) superaron a los basados en árboles para este dataset específico. La predicción de "Empates" resultó ser el mayor desafío para todos los algoritmos.
-
-## 🔍 Análisis de Clustering
-
-Se aplicó aprendizaje no supervisado para agrupar partidos por similitud de características:
-
-- **Técnica:** PCA (2 componentes) + K-Means.
-- **Resultado:** El método del codo sugirió **k=3 clusters** óptimos.
-- **Métrica:** Silhouette Score de ~0.50, indicando una estructura moderada en los datos.
-
-## 👥 Autores
+## 👥 Integrantes del Equipo
 
 - **Briseño Esparza Paloma Astrid**
 - **López Martin Víctor Hugo**
 - **Medrano González Christopher Josué**
 - **Morales Cortes Miguel Isay**
 
----
+**Profesor:** Iván A. Toledano Juárez
 
-_Este proyecto fue desarrollado con fines académicos para demostrar competencias en el ciclo completo de un proyecto de Ciencia de Datos._
+## 🚀 Contenido del Repositorio
+
+- **`PROYECTO INTEGRADOR-.ipynb`**: Notebook principal que contiene todo el flujo de trabajo: limpieza, análisis exploratorio, entrenamiento de modelos y evaluación.
+- **`matches_1930_2022.csv`**: Dataset base con información histórica de los partidos (necesario para ejecutar el código).
+
+## ⚙️ Metodología
+
+El flujo de trabajo seguido en el proyecto incluye:
+
+1.  **Limpieza de Datos:** Eliminación de columnas que causan _data leakage_ (como los marcadores finales) para asegurar predicciones realistas _pre-partido_.
+2.  **Ingeniería de Características:**
+    - Variables predictoras: `home_team`, `away_team`, `Host`, `Venue`, `Round`, `Year`.
+    - Transformación: `OneHotEncoder` para categóricas y `StandardScaler` para numéricas.
+3.  **Aprendizaje Supervisado:** Comparación de 5 modelos de clasificación.
+4.  **Aprendizaje No Supervisado:** Reducción de dimensionalidad con **PCA** y segmentación con **K-Means** y **Clustering Jerárquico**.
+
+## 📊 Resultados de Modelos
+
+Se evaluó el rendimiento utilizando métricas de **Accuracy** y **AUC (Macro)** en el conjunto de prueba:
+
+| Modelo                  | Accuracy | AUC Macro | Conclusión                                |
+| :---------------------- | :------: | :-------: | :---------------------------------------- |
+| **Regresión Logística** | **0.57** | **0.65**  | **Mejor Modelo Global**                   |
+| SVM (RBF Kernel)        |   0.56   |   0.65    | Muy competitivo, bueno detectando locales |
+| Random Forest           |   0.52   |   0.62    | Ligero sobreajuste                        |
+| KNN                     |   0.48   |   0.60    | Rendimiento intermedio                    |
+| Árbol de Decisión       |   0.47   |   0.56    | Modelo base más débil                     |
+
+> **Hallazgo:** La predicción de empates resultó ser el mayor desafío para todos los modelos debido al desbalance de clases natural en el fútbol.
+
+## 🔍 Análisis de Clustering (No Supervisado)
+
+- **Reducción de Dimensiones:** Se utilizó PCA para visualizar los datos en 2D.
+- **K-Means:** El método del codo sugirió un **k óptimo de 3 clusters**.
+- **Validación:** Se obtuvo un _Silhouette Score_ cercano a **0.51**, lo que indica una estructura de grupos moderadamente definida.
+
+## 📦 Requisitos
+
+Para ejecutar este proyecto localmente, necesitas las siguientes librerías de Python:
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn
+```
